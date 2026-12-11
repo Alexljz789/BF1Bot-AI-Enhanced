@@ -66,6 +66,33 @@
 
 ---
 
+## 大厅全解锁（可选，满级 + 全解锁数据档）
+
+离线底座在对局内会通过 native unlock hooks 放开全部枪械/技能，大厅 `soldierSnapshot` 也会输出
+`"unlockAll": true`；但大厅「士兵 / 自定义」页面的**兵种等级**读取离线档里的 `kr_<兵种>_00`，
+而默认新档这些值恒为 0，于是七个兵种全部显示 1 级。可运行本工具把离线档提升为：
+
+- 总军衔 **Rank 150**（`sc_rank = 50,000,000`，即游戏内置 150 级门槛）；
+- **七个兵种 50 级**（assault / medic / support / scout / tanker / pilot / cavalry）；
+- `[Player] UnlockAll = 1`（显式固定大厅全解锁行为）。
+
+**使用方式**（任选其一）：
+
+```bat
+py -3 scripts\lobby_full_unlock.py status     :: 只读查看当前等级
+py -3 scripts\lobby_full_unlock.py apply      :: 写入满级/解锁（自动备份）
+py -3 scripts\lobby_full_unlock.py restore    :: 还原最新备份
+py -3 scripts\lobby_full_unlock.py selftest   :: 内置自检
+```
+
+也可双击仓库根目录的 **`一键大厅全解锁.bat`**，按菜单执行「查看 / 应用 / 还原」。
+
+> 仅修改游戏目录下的 `BF1Offline.db` 与 `config.txt`，**不改任何 DLL、不改对局战绩与 AI 钩子**；
+> 每次写入前会把原文件备份到 `BF1Offline.db` 同目录的 `_bf1_ai_unlock_backup/`，可随时一键还原。
+> 执行前需完全退出 `BF1OFFLINE.exe`。重复执行是幂等的。
+
+---
+
 ## 增量热更新与一键回滚
 
 - 在客户端左侧 **「版本与关于」** 页点击右上角 **检查更新**，软件将自动通过国内加速镜像源检测最新版本（自动回退 GitHub 直连），支持强制 SHA-256 校验后一键热更新与一键回滚；

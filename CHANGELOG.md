@@ -4,6 +4,17 @@
 
 ---
 
+## [Unreleased] - 2026-12-10
+
+### 🎖️ 大厅全解锁（满级兵种与解锁数据档）
+- **新增 `scripts/lobby_full_unlock.py`**：离线单机数据档工具，把玩家档提升为总军衔 Rank 150、七个兵种 50 级，并显式固定 `[Player] UnlockAll = 1`；打开大厅「士兵 / 自定义」页面不再全员 1 级。
+- **只改必要文件**：仅写入 `BF1Offline.db` 的 `native_stats` / `awards` 与 `config.txt`，不改任何 DLL、不改对局战绩、不改 AI 钩子与载具逻辑。
+- **无损可回滚**：写入前自动备份到游戏目录 `_bf1_ai_unlock_backup/`，支持 `restore` 一键还原；重复执行幂等。
+- **只读诊断与自检**：提供 `status`（当前军衔/兵种等级/备份）与 `selftest`（临时库闭环自检），并附带 `一键大厅全解锁.bat` 菜单入口。
+- **发布治理同步**：`release_manifest.json` 已登记新交付文件与阶段基线；不修改 `update_manifest.json` 版本，避免客户端误判在线热更。
+
+---
+
 ## [v1.0.0] - 2026-12-09（首发正式版）
 
 ### 🎯 射击与枪法系统

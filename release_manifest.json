@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "updated_at": "2026-12-09T12:25:00+08:00",
-  "stage_baseline": "stage1_v25_m3 + stage2_14hooks_AN(HookK@0x18006AE07, HookN@0x1800F6A40) + stage3_phase1_0x3F + wave1_0x1F + wave2_full_0x1FFF + wave3_8features_0x7FFF + hell_difficulty + bit15_incendiary_toggle + hc_hd_audit_fixes + conquest_spawn_balance + unlinked_door_rpc (infantry 14 hooks A-N, 10 exports, 5 difficulties incl. hell, 131/131 tests) + vehicle_brain_v3 (16 hooks V1-V15 incl. V15_StationaryGate@0x18006CC1A, 13 exports incl. Veh_ShouldAllowStationaryWeapon, 0x18028BB00..BB78, 11/11 tests) + release_v1.0.0_productization (modern 5-page WebUI desktop launcher, login_helper w/ 409 fix, mode_switcher, emblem CRUD, patch_updater, 4-gate check_release_bundle)",
+  "stage_baseline": "stage1_v25_m3 + stage2_14hooks_AN(HookK@0x18006AE07, HookN@0x1800F6A40) + stage3_phase1_0x3F + wave1_0x1F + wave2_full_0x1FFF + wave3_8features_0x7FFF + hell_difficulty + bit15_incendiary_toggle + hc_hd_audit_fixes + conquest_spawn_balance + unlinked_door_rpc (infantry 14 hooks A-N, 10 exports, 5 difficulties incl. hell, 131/131 tests) + vehicle_brain_v3 (16 hooks V1-V15 incl. V15_StationaryGate@0x18006CC1A, 13 exports incl. Veh_ShouldAllowStationaryWeapon, 0x18028BB00..BB78, 11/11 tests) + release_v1.0.0_productization (modern 5-page WebUI desktop launcher, login_helper w/ 409 fix, mode_switcher, emblem CRUD, patch_updater, 4-gate check_release_bundle) + lobby_full_unlock_v1 (offline DB rank 150 / 7 kit ranks 50 / [Player] UnlockAll=1, backup+restore, no DLL or match-data changes)",
   "governance_rule": "每新增、修改或废弃任何对外交付文件、补丁模块、数据资产或可选功能，收尾时必须同步更新本清单；大后期由 check_release_bundle.py 执行三源并集对账与黑名单门禁。",
   "layer1_third_party_base": {
     "status": "default_enabled",
@@ -359,6 +359,13 @@
       "status": "implemented_default_in_launcher",
       "files": ["scripts/patch_updater.py", "version.json"],
       "note": "已集成至全局发布版四标签页启动器 Tab 4（支持本地增量 .zip 校验应用、远程更新源检查与一键无损回滚）"
+    },
+    {
+      "id": "lobby_full_unlock",
+      "status": "implemented_optional",
+      "files": ["scripts/lobby_full_unlock.py", "一键大厅全解锁.bat"],
+      "entry": "py -3 scripts/lobby_full_unlock.py apply | status | restore | selftest",
+      "note": "离线大厅满级/解锁数据档：总军衔 150、七兵种等级 50、[Player] UnlockAll=1；仅改 BF1Offline.db 与 config.txt，写入前自动备份到游戏目录 _bf1_ai_unlock_backup/，支持无损还原；不改 DLL、不改对局战绩"
     },
     {
       "id": "release_bundle_verifier",
